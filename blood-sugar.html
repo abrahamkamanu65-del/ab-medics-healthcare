@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Sugar Tracking | AB MEDICS</title>
+    <meta name="description" content="Record and organise your blood glucose readings with AB MEDICS.">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .tracker-page {
+            max-width: 750px;
+            margin: 50px auto;
+            padding: 25px;
+        }
+
+        .tracker-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .tracker-card h1 {
+            color: #102b46;
+            margin-bottom: 10px;
+        }
+
+        .tracker-card p {
+            line-height: 1.6;
+        }
+
+        .tracker-card label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        .tracker-card input,
+        .tracker-card select,
+        .tracker-card textarea {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        .tracker-card button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            background: #087f8c;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #result-message {
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        .safety-note {
+            background: #fff4df;
+            padding: 15px;
+            border-left: 4px solid #e6a23c;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">AB MEDICS</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+    </nav>
+</header>
+
+<main class="tracker-page">
+
+    <section class="tracker-card">
+
+        <h1>Blood Sugar Tracking</h1>
+
+        <p>
+            Record your blood glucose readings and organise
+            your personal health information.
+        </p>
+
+        <form id="sugar-form">
+
+            <label for="glucose">Blood Glucose Reading</label>
+            <input type="number" id="glucose" min="0.1"
+                   step="any" placeholder="Enter your reading" required>
+
+            <label for="unit">Measurement Unit</label>
+            <select id="unit" required>
+                <option value="mg/dL">mg/dL</option>
+                <option value="mmol/L">mmol/L</option>
+            </select>
+
+            <label for="category">When was the reading taken?</label>
+            <select id="category" required>
+                <option value="">Select category</option>
+                <option value="Fasting">Fasting</option>
+                <option value="Before meal">Before meal</option>
+                <option value="After meal">After meal</option>
+                <option value="Bedtime">Bedtime</option>
+                <option value="Random">Random reading</option>
+            </select>
+
+            <label for="reading-date">Reading Date</label>
+            <input type="date" id="reading-date" required>
+
+            <label for="reading-time">Reading Time</label>
+            <input type="time" id="reading-time" required>
+
+            <label for="notes">Additional Notes</label>
+            <textarea id="notes" rows="4"
+                placeholder="Add any relevant information..."></textarea>
+
+            <button type="submit">Submit Reading</button>
+
+            <p id="result-message"></p>
+
+        </form>
+
+        <div class="safety-note">
+            <strong>Important Health Information</strong>
+            <p>
+                Blood glucose readings must be interpreted in context,
+                including meal timing, medications and individual
+                medical circumstances. Consult a qualified healthcare
+                professional about your results.
+            </p>
+            <p>
+                If you experience severe symptoms such as confusion,
+                fainting or seizures, seek emergency medical care.
+            </p>
+        </div>
+
+        <p>
+            <small>
+                AB MEDICS is a health-record organisation platform.
+                This tool does not diagnose or treat medical conditions.
+            </small>
+        </p>
+
+    </section>
+
+</main>
+
+<script>
+document.getElementById("sugar-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const glucose = Number(document.getElementById("glucose").value);
+
+    if (!Number.isFinite(glucose) || glucose <= 0) {
+        document.getElementById("result-message").textContent =
+            "Please enter a valid reading.";
+        return;
+    }
+
+    document.getElementById("result-message").textContent =
+        "Form demonstration successful. Your reading has NOT been saved. Secure account and database integration is coming soon.";
+});
+</script>
+
+</body>
+</html>

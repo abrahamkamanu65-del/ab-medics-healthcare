@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menstrual Cycle Tracking | AB MEDICS</title>
+    <meta name="description" content="Track and organise menstrual cycle records with AB MEDICS.">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .menstrual-page {
+            max-width: 750px;
+            margin: 50px auto;
+            padding: 25px;
+        }
+
+        .menstrual-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .menstrual-card h1 {
+            color: #102b46;
+            margin-bottom: 10px;
+        }
+
+        .menstrual-card label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        .menstrual-card input,
+        .menstrual-card select,
+        .menstrual-card textarea {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        .menstrual-card button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            background: #087f8c;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #result-message {
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        .privacy-note {
+            background: #eaf7f7;
+            padding: 15px;
+            border-left: 4px solid #087f8c;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">AB MEDICS</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+    </nav>
+</header>
+
+<main class="menstrual-page">
+
+    <section class="menstrual-card">
+
+        <h1>Menstrual Cycle Tracking</h1>
+
+        <p>
+            Keep a personal record of your menstrual cycle,
+            period dates and related symptoms.
+        </p>
+
+        <form id="menstrual-form">
+
+            <label for="period-start">Last Period Start Date</label>
+            <input type="date" id="period-start" required>
+
+            <label for="period-end">Last Period End Date</label>
+            <input type="date" id="period-end">
+
+            <label for="cycle-length">Usual Cycle Length (days)</label>
+            <input type="number" id="cycle-length"
+                   min="1" max="100" placeholder="e.g. 28">
+
+            <label for="period-length">Usual Period Duration (days)</label>
+            <input type="number" id="period-length"
+                   min="1" max="30" placeholder="e.g. 5">
+
+            <label for="flow">Menstrual Flow</label>
+            <select id="flow">
+                <option value="">Select flow</option>
+                <option>Light</option>
+                <option>Medium</option>
+                <option>Heavy</option>
+                <option>Variable</option>
+            </select>
+
+            <label for="symptoms">Symptoms</label>
+            <select id="symptoms">
+                <option value="">Select symptoms</option>
+                <option>Cramps</option>
+                <option>Headache</option>
+                <option>Bloating</option>
+                <option>Fatigue</option>
+                <option>Mood changes</option>
+                <option>Breast tenderness</option>
+                <option>Other</option>
+            </select>
+
+            <label for="notes">Additional Notes</label>
+            <textarea id="notes" rows="4"
+                placeholder="Record any additional information..."></textarea>
+
+            <button type="submit">Submit Cycle Record</button>
+
+            <p id="result-message"></p>
+
+        </form>
+
+        <div class="privacy-note">
+            <strong>Privacy Notice</strong>
+            <p>
+                Menstrual records are sensitive personal information.
+                This demonstration form does not securely save your
+                information. Do not enter real personal health details
+                until secure account and database features are ready.
+            </p>
+        </div>
+
+        <p>
+            <small>
+                Cycle tracking provides estimates only. It cannot
+                confirm ovulation, pregnancy or fertility status.
+                Consult a qualified healthcare professional for
+                medical concerns.
+            </small>
+        </p>
+
+    </section>
+
+</main>
+
+<script>
+document.getElementById("menstrual-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const start = document.getElementById("period-start").value;
+    const end = document.getElementById("period-end").value;
+
+    if (end && end < start) {
+        document.getElementById("result-message").textContent =
+            "The period end date cannot be earlier than the start date.";
+        return;
+    }
+
+    document.getElementById("result-message").textContent =
+        "Form demonstration successful. Your record has NOT been saved. Secure account and database integration is coming soon.";
+});
+</script>
+
+</body>
+</html>

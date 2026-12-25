@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pregnancy Records | AB MEDICS</title>
+    <meta name="description" content="Organise pregnancy-related health records with AB MEDICS.">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .pregnancy-page {
+            max-width: 750px;
+            margin: 50px auto;
+            padding: 25px;
+        }
+
+        .pregnancy-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .pregnancy-card h1 {
+            color: #102b46;
+            margin-bottom: 10px;
+        }
+
+        .pregnancy-card label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        .pregnancy-card input,
+        .pregnancy-card select,
+        .pregnancy-card textarea {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        .pregnancy-card button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            background: #087f8c;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #result-message {
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        .privacy-note {
+            background: #eaf7f7;
+            padding: 15px;
+            border-left: 4px solid #087f8c;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">AB MEDICS</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+    </nav>
+</header>
+
+<main class="pregnancy-page">
+
+    <section class="pregnancy-card">
+
+        <h1>Pregnancy Records</h1>
+
+        <p>
+            Organise important pregnancy-related information
+            in one place.
+        </p>
+
+        <form id="pregnancy-form">
+
+            <label for="full-name">Full Name</label>
+            <input type="text" id="full-name"
+                   placeholder="Enter full name" required>
+
+            <label for="pregnancy-date">Last Menstrual Period (LMP)</label>
+            <input type="date" id="pregnancy-date">
+
+            <label for="due-date">Expected Due Date (if provided by your clinician)</label>
+            <input type="date" id="due-date">
+
+            <label for="blood-group">Blood Group (optional)</label>
+            <select id="blood-group">
+                <option value="">Select blood group</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+                <option>Unknown</option>
+            </select>
+
+            <label for="appointments">Next Antenatal Appointment</label>
+            <input type="date" id="appointments">
+
+            <label for="notes">Pregnancy Notes</label>
+            <textarea id="notes" rows="5"
+                placeholder="Record appointment notes, questions or other information..."></textarea>
+
+            <button type="submit">Submit Pregnancy Record</button>
+
+            <p id="result-message"></p>
+
+        </form>
+
+        <div class="privacy-note">
+            <strong>Important:</strong>
+            <p>
+                Pregnancy records contain sensitive personal health
+                information. This demonstration form does not securely
+                store or protect submitted information. Do not enter
+                real personal health details until secure account
+                and database features are implemented.
+            </p>
+        </div>
+
+        <p>
+            <small>
+                AB MEDICS does not provide pregnancy diagnosis or
+                replace antenatal care from qualified healthcare
+                professionals.
+            </small>
+        </p>
+
+    </section>
+
+</main>
+
+<script>
+document.getElementById("pregnancy-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    document.getElementById("result-message").textContent =
+        "Form demonstration successful. Your record has NOT been saved. Secure account and database integration is coming soon.";
+});
+</script>
+
+</body>
+</html>
